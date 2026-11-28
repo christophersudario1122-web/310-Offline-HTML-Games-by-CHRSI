@@ -127,6 +127,9 @@ const hubTargets = hubFiles.map(n => n.startsWith(".") ? n.slice(1) : n);
 const checkPaths = ["/", "/index.html", "/v2-arcade.html", "/PRESSHERETOSTART.html", "/manifest.json", "/robots.txt", "/deploy-info.json"];
 for (const name of hubFiles) checkPaths.push("/.hub/" + name);
 for (const name of hubTargets) checkPaths.push("/hub/" + name);
+// Rewritten hub pages live at /hub/<safe-name>, so their dot-prefixed relative
+// scripts resolve at /hub/.<name> and need their own exact rewrite.
+for (const name of hubFiles) if (name.startsWith(".")) checkPaths.push("/hub/" + name);
 
 const results = [];
 for (const p of checkPaths) {
