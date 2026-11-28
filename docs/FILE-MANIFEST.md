@@ -43,7 +43,7 @@ c4b7899050229f3254b713bee076fa9bf922c9c2c417316dc84b320f1165744f
 | --- | ---: | --- |
 | `.manifest.json` | 825 | `a784cc9e5050c70267b8411730226d73fb22c6b646611c951c163d8afbc6a647` |
 | `PRESSHERETOSTART.html` | 391 | `7036b837ef313b245bc9f1dabc40cb1be1dffd4a15b44bc877d1af69db57419b` |
-| `README.md` | 11808 | `64f12721acf8917fd2fc3729ac48e76e639bca85f5c64906bac58bf4abe6c7d7` |
+| `README.md` | 11888 | `5b838a053553b5b6855989be614d73bb5f336eb7c30085f6d2c220b3f671272f` |
 | `nebula-os.html` | 439063 | `156af31d5d1dbc641bf449fbec929d2e9ec317e6d7fd661c50f6bcbf997d97fa` |
 | `v2-arcade.html` | 2020247 | `094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614` |
 
@@ -90,7 +90,7 @@ c4b7899050229f3254b713bee076fa9bf922c9c2c417316dc84b320f1165744f
 | `FEATURES-2000.json` | 632421 | `3d63939080f89207c985c67629b0f515df6cc2add966beaf0f106ff1a89d02ae` |
 | `FEATURES-2000.md` | 326871 | `4edc47ee650582aa83bda8c983788a2478d7915ced3ddc9e9daf4dfa8bb31a99` |
 | `README.md` | 2482 | `4fc2bb77cd62e2be3f561c09d7fa8f69e8416c0ffd6d252714d374bf42a775c3` |
-| `RELEASE-AND-VERIFICATION.md` | 9054 | `d50d23aed2bc94c958f65e7e8570392e29127a441e0c8fb47418a3c78c5f4c79` |
+| `RELEASE-AND-VERIFICATION.md` | 10090 | `c5df0668f9120e6770bb2d35a0674357beab20d93aefa9cc600932858e37d75b` |
 | `TROUBLESHOOTING.md` | 7934 | `975f569ad29ecdb97082adec7f35cfee31c2fb1e334dc097838cede0f9c4b53d` |
 | `V2-ARCADE-TECHNICAL-REFERENCE.md` | 11934 | `1cfc0501acec302a59e17647bdbaa1983132f85d62e9f77aca4122db10fc5012` |
 
@@ -173,17 +173,20 @@ These files live under `C:\Users\Tommy\AppData\Local\Temp\opencode\v2-release-st
 | `README.md` | 2599 | `b0265458822b0de139ae0a9d2fb2638b86866572ea312b927e2f7dd118cfde08` |
 | `README-v2.1.0.md` | 4658 | `65fa5af78ec4a518b6cbd53c605f695fc7597acb91b1936152e9d4c403466be4` |
 | `README-zip-v2.1.0.md` | 2786 | `af477770dc014c7b59bfdbcb8ea8679c47eb32eb73c88baaa485e8b5304b47c5` |
-| `RELEASE_NOTES.md` | 2668 | `da4e8ec0f3f0269b84d66469377610b0847e28d9823d678158e2b5160c2c9092` |
-| `RELEASE_NOTES-combined.md` | 8410 | `17efe76287143ef4327b8c456189a04c65c3757592605f89b6e5aa86c0dd38fb` |
-| `RELEASE_NOTES-v2.1.0.md` | 5087 | `1c8f2840f8ec8dffebc500f798ff80135ec8089f31a40f86647f405abc1331f5` |
-| `RELEASE_NOTES-zip.md` | 2456 | `5f38da7d9fce774a004215b2fbfeac9f37c5f672c3971ca9bb9713820f3e47ea` |
+| `RELEASE_NOTES.md` | 2769 | `9106335fb2f6b751240cf99153b7db74e98b5570cf5d35ba8708457d02a134b9` |
+| `RELEASE_NOTES-combined.md` | 8612 | `35bd84c305ff8dc808e4974cab2b7fb5a66d822823413b8c0d1e6c72dd3dc96a` |
+| `RELEASE_NOTES-v2.1.0.md` | 5188 | `4fdd6b4a4df8408410e3f205771ca0c66acba5d18e97a39c465c9c7b6a78403b` |
+| `RELEASE_NOTES-zip.md` | 2557 | `734180803f1038d8ac6be7e50135f8292caa7d069d78f7b858e7e5d5382589fe` |
 | `v2-arcade.html` | 2003469 | `230ea3e9a81f557b642fa673cd47148d8b645ddd360c19807092e46ded2a3c37` |
 
 ## Verification evidence
 
 | Evidence | Location |
 | --- | --- |
-| Canonical 420-check final result | `C:\Users\Tommy\AppData\Local\Temp\opencode\canonical-final-cloudflare-phase.log` |
+| Canonical final unattended rerun (419/420, `F0499` timing flake) | `C:\Users\Tommy\AppData\Local\Temp\opencode\canonical-final-verified.log` |
+| Canonical prior unattended rerun (419/420, `F625` timing flake) | `C:\Users\Tommy\AppData\Local\Temp\opencode\canonical-final-clean.log` |
+| Historical clean 420/420 canonical logs | `C:\Users\Tommy\AppData\Local\Temp\opencode\audit-canonical-final-f.log`, `C:\Users\Tommy\AppData\Local\Temp\opencode\canonical-focusfix-1.log` |
+| Focused flake rechecks (`F0499`, `F625`, `F624,F625`) | `C:\Users\Tommy\AppData\Local\Temp\opencode\canonical-flake-rechecks.log` |
 | Online 1601–1700 result | `C:\Users\Tommy\AppData\Local\Temp\opencode\smoke-1601-1700-after-oxygen.log` |
 | Catalog smoke result | `C:\Users\Tommy\AppData\Local\Temp\opencode\catalog-after-oxygen.log` |
 | Layout smoke result | `C:\Users\Tommy\AppData\Local\Temp\opencode\layout-after-oxygen.log` |
