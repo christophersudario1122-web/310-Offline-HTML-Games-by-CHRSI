@@ -11,7 +11,7 @@
 | Release page | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.0 |
 | Versioned ZIP | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d |
 | Versioned checksum | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip.sha256?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d |
-| Repository README commit | `e8e9a215ca9007415744a03f3e5bee4483d00782` |
+| Repository README commit | `154a2e32eb6aa3ea31f6957c4de73f9db3994b76` |
 | Repository release notes commit | `c408a5c45457504b6ac8bfa413a52edb3a8da5bc` |
 | README blob SHA | `6542f3437cb7648b682ac9fea5db66e3a7b64f19` |
 | Release notes blob SHA | `15cab7cc1060e58bec368c202b1422f1c1318ace` |
