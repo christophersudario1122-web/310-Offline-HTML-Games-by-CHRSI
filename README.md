@@ -25,12 +25,26 @@ The 7.8 GB USB game corpus is **not** included in this app ZIP because it exceed
 
 - `v2-arcade.html` — assembled single-file app; generated from `build/` and never edited by hand.
 - `.hub/` — 19 bundled hub/bridge pages.
-- `build/` — 26 source parts used by the assembler.
-- `tooling/` — canonical feature suite and debug helpers.
-- `docs/` — project notes.
+- `build/` — 25 ordered source parts plus `pack-audit.json`; the registry/audit are injected at assembly time.
+- `tooling/` — canonical feature suite, debug helpers, and Cloudflare package build/verify scripts.
+- `docs/` — technical, configuration, release, Cloudflare, MCP, troubleshooting, and file-manifest documentation.
+- `cloudflare-dist/` — generated Cloudflare Pages Direct Upload folder (26 files / 2,940,200 bytes); not part of the release ZIP.
 - `PRESSHERETOSTART.html` — redirect for legacy hub “return home” links.
 - `.manifest.json` — install manifest referenced by hub pages.
 
 ## Verification
 
-The release was gated on the canonical 420-check suite, the 100-check Online suite, the 13-check catalog suite, the 7-check layout suite, an 18-check Oxygen/glyph/menu suite, and a 9-check release/runtime audit covering all 31 registered apps and 15 hub pages. All passed with zero failures. See `RELEASE_NOTES.md` and the release page for the recorded results.
+The release was gated on the canonical 420-check suite, the 100-check Online suite, the 13-check catalog suite, the 7-check layout suite, an 18-check Oxygen/glyph/menu suite, and a 9-check release/runtime audit covering all 31 registered apps and 15 hub pages. All passed with zero failures.
+
+Verified artifact values:
+
+- Internal HTML bytes: `2020247`
+- Internal HTML SHA-256: `094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614`
+- ZIP bytes: `1469561`; ZIP entries: `54`
+- ZIP SHA-256: `5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d`
+
+## Cloudflare hosting
+
+The generated `cloudflare-dist/` folder is a locally validated Cloudflare Pages Direct Upload package, not a ZIP. Rebuild with `node tooling/build-cloudflare-package.mjs`, verify with `node tooling/verify-cloudflare-package.mjs`, and deploy with `npx wrangler pages deploy "<path>\cloudflare-dist" --project-name <PROJECT_NAME>`. The verifier reported 26 files / 2,940,200 bytes, 45 routes plus 20 relative references, 21 rewrites, and 10 header blocks, all passing.
+
+The package serves one canonical `index.html`; `/v2-arcade.html` is rewritten to it. Dot-prefixed hub files are mirrored to `hub/*` and preserved with exact rewrites. HTML uses `public, max-age=0, must-revalidate`; non-fingerprinted JS/metadata use `public, max-age=3600`; same-name HTML is never immutable. No restrictive CSP is applied because the app uses inline scripts, blob iframes, canvases, WebAudio, and same-origin hub pages. Rollback is performed in the Cloudflare dashboard from Deployments → **Rollback to this deployment**. No live deployment was performed because no Cloudflare account/project/credentials were supplied. See `docs/CLOUDFLARE-DEPLOYMENT.md` in the repository for the full runbook.
