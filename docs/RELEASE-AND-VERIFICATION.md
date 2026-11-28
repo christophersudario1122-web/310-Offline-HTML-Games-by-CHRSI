@@ -72,12 +72,22 @@ After the v2.1.0 build edits, these suites were run against the assembled file:
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Canonical V2 features | `node tooling/feature-suite.mjs` | `420 passed, 0 failed of 420 feature checks` |
+| Canonical V2 features | `node tooling/feature-suite.mjs` | Clean runs recorded: `420 passed, 0 failed of 420 feature checks`; final post-Cloudflare reruns: `419 passed, 1 failed of 420 feature checks` (timing-sensitive single check; see note below) |
 | Online 1601–1700 | `node C:/Users/Tommy/AppData/Local/Temp/opencode/feature-suite-1601-1700.mjs` | `100 passed, 0 failed of 100 feature checks` |
 | Catalog smoke | `node C:/Users/Tommy/AppData/Local/Temp/opencode/catalog-smoke.mjs` | `13 passed, 0 failed of 13 catalog checks` |
 | Layout smoke | `node C:/Users/Tommy/AppData/Local/Temp/opencode/layout-smoke.mjs` | `7 passed, 0 failed of 7 layout checks` |
 | Oxygen/glyph/menu smoke | `node C:/Users/Tommy/AppData/Local/Temp/opencode/oxygen-smoke.mjs` | `18 passed, 0 failed of 18 Oxygen checks` |
 | Release/runtime audit | `node C:/Users/Tommy/AppData/Local/Temp/opencode/release-audit.mjs` | `9 passed, 0 failed of 9 release checks` |
+
+The canonical suite is stable in focused runs but has a known timing flake in long unattended runs. The single failure alternates between `F0499` (Settings search focus checked after a 500 ms wait) and `F625` (sidebar fuzzy result checked after a 400 ms debounce wait). Both pass when rerun in isolation:
+
+```text
+node tooling/feature-suite.mjs --only F0499   # 1 passed, 0 failed
+node tooling/feature-suite.mjs --only F625    # 1 passed, 0 failed
+node tooling/feature-suite.mjs --only F624,F625 # 2 passed, 0 failed
+```
+
+The full 299-check prefix ending at `F625` also passed (`299 passed, 0 failed of 299 feature checks`). No app source was changed in response because the behavior is correct when the suite is not competing with other shell/browser load, and `tooling/feature-suite.mjs` must remain unchanged. Both clean 420/420 logs and the final 419/420 logs are retained as evidence.
 
 The release audit confirms:
 
