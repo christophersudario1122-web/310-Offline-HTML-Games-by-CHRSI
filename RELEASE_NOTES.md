@@ -6,9 +6,10 @@ This release keeps the dependency-free single-file arcade from v2.0.0 and adds a
 
 - App ZIP: `v2-arcade-app.zip`
 - SHA-256: `v2-arcade-app.zip.sha256`
-- SHA-256 value: `c4b7899050229f3254b713bee076fa9bf922c9c2c417316dc84b320f1165744f`
+- SHA-256 value: `5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d`
 - GitHub release: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.0
-- Direct download: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip
+- Direct download: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d
+- Checksum download: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip.sha256?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d
 
 Extract the ZIP into one folder and open `v2-arcade.html`. The 7.8 GB USB game corpus is intentionally not included in the app ZIP; place it at `./.games/pack/offline/` beside the app if you want the bundled offline games.
 
