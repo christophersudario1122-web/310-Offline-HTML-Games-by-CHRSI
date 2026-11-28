@@ -115,13 +115,15 @@ node tooling/verify-cloudflare-package.mjs
 Result:
 
 ```text
-files: 26 bytes: 2940200
-routes checked: 45 relative refs checked: 20
-redirects: 21 header blocks: 10
+files: 26 bytes: 2940994
+routes checked: 63 relative refs checked: 20
+redirects: 39 header blocks: 10
 PASS: package structure, rewrites, headers, and relative references are valid locally
 ```
 
 This is a local model of Cloudflare Pages rewrite/header behavior; it is not a substitute for post-deploy live checks.
+
+Live post-deploy checks were subsequently run in a controlled Chromium session against both the preview and production hosts. The production app is at https://hydrogengames.pages.dev/ with deployment ID `5e0f55fa-0c27-43e3-9cf6-7dbffc8c8cf0`; the final preview is at https://preview.hydrogengames.pages.dev with deployment ID `4a2e5a6d-30c7-4d7c-bd40-455d511a57f7`. Root HTML served `2020247` bytes and the hub rewritten-script paths returned JavaScript with the expected cache headers. Details are in [CLOUDFLARE-DEPLOYMENT.md](./CLOUDFLARE-DEPLOYMENT.md).
 
 ## A2A validation
 
