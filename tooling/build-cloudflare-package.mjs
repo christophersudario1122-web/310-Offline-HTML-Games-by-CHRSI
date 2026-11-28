@@ -67,8 +67,15 @@ const redirects = [
   "/v2-arcade.html\t/index.html\t200",
   ""
 ];
+const dotHubCount = hubMap.filter(([name]) => name.startsWith(".")).length;
 for (const [sourceName, targetName] of hubMap) {
   redirects.push(`/.hub/${sourceName}\t/hub/${targetName}\t200`);
+  // Cloudflare serves the rewritten hub page at /hub/<name> (without the .html
+  // suffix), so its dot-prefixed relative scripts resolve at /hub/.<name>.
+  // Mirror those paths too; otherwise they fall through to the SPA index.html.
+  if (sourceName.startsWith(".")) {
+    redirects.push(`/hub/${sourceName}\t/hub/${targetName}\t200`);
+  }
 }
 redirects.push("/.manifest.json\t/manifest.json\t200");
 redirects.push("");
@@ -131,7 +138,7 @@ const deployInfo = {
   app: "V2 ARCADE v2.1.0",
   sourceHtml: { bytes: htmlBytes, sha256: htmlHash },
   hubFileCount: hubMap.length,
-  redirectCount: hubMap.length + 2,
+  redirectCount: hubMap.length + dotHubCount + 2,
   notes: [
     "Cloudflare Pages Direct Upload directory.",
     "The .games corpus is intentionally excluded.",
@@ -141,5 +148,5 @@ const deployInfo = {
 fs.writeFileSync(path.join(OUT, "deploy-info.json"), JSON.stringify(deployInfo, null, 2) + "\n", "utf8");
 
 console.log("cloudflare package:", OUT);
-console.log("hub files:", hubMap.length, "rewrites:", hubMap.length + 2);
+console.log("hub files:", hubMap.length, "rewrites:", hubMap.length + dotHubCount + 2);
 console.log("source html:", htmlBytes, "bytes", htmlHash);
