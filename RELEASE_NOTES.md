@@ -34,7 +34,7 @@ OpenRouter Free was left in place unchanged.
 
 ## Verification results
 
-- Canonical V2 feature suite: `420 passed, 0 failed of 420 feature checks`
+- Canonical V2 feature suite: clean 420/420 runs recorded; final unattended reruns 419/420 with one timing-sensitive check (`F0499` or `F625`), both passing on focused recheck
 - Online 1601-1700 suite: `100 passed, 0 failed of 100 feature checks`
 - Catalog smoke suite: `13 passed, 0 failed of 13 catalog checks`
 - Layout smoke suite: `7 passed, 0 failed of 7 layout checks`
@@ -56,13 +56,13 @@ A Cloudflare Pages Direct Upload package is included in the repository as `cloud
 - Build and verify locally: `node tooling/build-cloudflare-package.mjs`, then `node tooling/verify-cloudflare-package.mjs`
 - Deploy: `npx wrangler pages deploy "D:\PROJECT DONT DELETE\V2 ARCADE\cloudflare-dist" --project-name <PROJECT_NAME>`
 - One `/` asset is used: `index.html` is the canonical ~2 MB HTML; `/v2-arcade.html` is rewritten to `/index.html` instead of duplicating the file.
-- The 19 dot-prefixed hub files are mirrored to ordinary `hub/*` names, with 19 exact rewrites so the app's literal `./.hub/…` URLs keep working. `/.manifest.json` is rewritten to `/manifest.json`.
+- The 19 hub files (18 dot-prefixed) are mirrored to ordinary `hub/*` names, with 39 exact rewrites covering both `/.hub/…` and the rewritten `/hub/.…` script paths. `/.manifest.json` is rewritten to `/manifest.json`.
 - HTML is `public, max-age=0, must-revalidate`; non-fingerprinted hub JS and metadata use `public, max-age=3600`; same-name HTML is never `immutable`.
 - No restrictive Content-Security-Policy is applied because the app uses inline scripts, blob-iframe games, canvases, WebAudio, and same-origin hub pages.
 - The 7.8 GB `.games/` corpus is excluded. If online pack games are required, mirror `.games/pack/offline/` to R2 and add the commented `/.games/pack/offline/*` rewrite in the generated `_redirects`.
 - Rollback: Cloudflare dashboard → Workers & Pages → project → Deployments → three-dot menu → **Rollback to this deployment**. Only successful production deployments are valid targets; preview and deleted deployments are not.
 
-No live Cloudflare deployment was performed: no Cloudflare account, project name, custom domain, or credentials were supplied. No Cloudflare MCP was exposed in the current tool catalog; official endpoints and connection guidance are documented in `docs/CLOUDFLARE-MCP-DISCOVERY.md`.
+Live deployment completed: preview verified first at https://preview.hydrogengames.pages.dev, then the same `cloudflare-dist/` bytes promoted to production at https://hydrogengames.pages.dev/ (project `hydrogengames`, production deployment `5e0f55fa-0c27-43e3-9cf6-7dbffc8c8cf0`). No custom domain is attached; the free `pages.dev` URL is active. No Cloudflare MCP was exposed in the current tool catalog; official endpoints and connection guidance are documented in `docs/CLOUDFLARE-MCP-DISCOVERY.md`.
 
 ---
 
@@ -100,7 +100,7 @@ Both chains reported their findings to separate report files, then rechecked the
 
 ## Verification results
 
-- Canonical V2 feature suite: `420 passed, 0 failed of 420 feature checks`
+- Canonical V2 feature suite: clean 420/420 runs recorded; final unattended reruns 419/420 with one timing-sensitive check (`F0499` or `F625`), both passing on focused recheck
 - Online 1601-1700 suite: `100 passed, 0 failed of 100 feature checks`
 - Catalog smoke suite: `13 passed, 0 failed of 13 catalog checks`
 - Online layout smoke suite: `7 passed, 0 failed of 7 layout checks`
