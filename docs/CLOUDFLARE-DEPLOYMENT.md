@@ -6,7 +6,19 @@ A Cloudflare-ready static package has been built and locally validated at:
 
 `D:\PROJECT DONT DELETE\V2 ARCADE\cloudflare-dist`
 
-No live deployment has been performed. A deployment needs a Cloudflare account, a Pages project name (or permission to create one), and either an interactive Wrangler login or a scoped API token. None of those were supplied, so this runbook stops at verified local readiness.
+Live production deployment is complete and verified.
+
+| Item | Value |
+| --- | --- |
+| Cloudflare project | `hydrogengames` |
+| Production URL | https://hydrogengames.pages.dev/ |
+| Production deployment ID | `5e0f55fa-0c27-43e3-9cf6-7dbffc8c8cf0` |
+| Production deployment URL | https://5e0f55fa.hydrogengames.pages.dev |
+| Preview URL | https://preview.hydrogengames.pages.dev |
+| Final preview deployment ID | `4a2e5a6d-30c7-4d7c-bd40-455d511a57f7` |
+| Custom domain | none attached; the free `pages.dev` URL is active |
+
+The project was created with Cloudflare Pages Direct Upload (`--force`) because Wrangler's Pages-to-Workers delegation could not create it. `HydrogenGames` was rejected because Cloudflare project names must be lowercase; the created name is `hydrogengames`. The preview deployment was verified first, then the same `cloudflare-dist/` bytes were promoted to production. No Cloudflare credentials, account IDs, or tokens are recorded here.
 
 ## What is being hosted
 
@@ -19,9 +31,9 @@ No live deployment has been performed. A deployment needs a Cloudflare account, 
 | Release ZIP SHA-256 | `5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d` |
 | Deploy package | `../cloudflare-dist/` |
 | Deploy package files | `26` |
-| Deploy package bytes | `2940200` |
+| Deploy package bytes | `2940994` |
 | Hub files mirrored | `19` |
-| Active rewrites | `21` |
+| Active rewrites | `39` |
 
 The release ZIP was downloaded back from GitHub and its internal `v2-arcade.html` matched the current generated file byte-for-byte. The Cloudflare package is built from that same generated file, not from the stale release-staging copy.
 
@@ -88,19 +100,21 @@ The app contains literal paths that must keep working on a static host:
 | `/index.html` | `index.html` | Direct HTML access |
 | `/v2-arcade.html` | `index.html` | Manifest `start_url` and internal links |
 | `/.hub/<name>` | `/hub/<sanitized-name>` | App opens `.hub` pages directly |
+| `/hub/.<name>` | `/hub/<sanitized-name>` | Rewritten hub pages use dot-prefixed relative scripts |
 | `/.manifest.json` | `/manifest.json` | Hub pages link to the manifest |
 | `/PRESSHERETOSTART.html` | `PRESSHERETOSTART.html` | Legacy hub “return home” target |
 | `/.games/...` | not deployed | Corpus excluded; optional R2 rewrite below |
 
-Dot-prefixed hub files are mirrored to ordinary names such as `hub/library.html` and `hub/shared-features.js`. This avoids relying on hidden-file upload behavior while keeping the browser URL and all relative references unchanged. Rewrites are exact and ordered; the generated `_redirects` should not be edited by hand.
+Dot-prefixed hub files are mirrored to ordinary names such as `hub/library.html` and `hub/shared-features.js`. This avoids relying on hidden-file upload behavior. Exact rewrites cover both the original `/.hub/.<name>` paths and the `/hub/.<name>` paths that relative scripts resolve to after a hub page is rewritten to `/hub/<sanitized-name>`. Without the second set, Cloudflare serves the SPA `index.html` for those script requests. Rewrites are exact and ordered; the generated `_redirects` should not be edited by hand.
 
 Example generated rules:
 
 ```text
-/v2-arcade.html          /index.html             200
-/.hub/.library.html      /hub/library.html       200
-/.hub/.shared-features.js /hub/shared-features.js 200
-/.manifest.json          /manifest.json          200
+/v2-arcade.html           /index.html               200
+/.hub/.library.html       /hub/library.html         200
+/hub/.shared-features.js  /hub/shared-features.js   200
+/.hub/.shared-features.js /hub/shared-features.js   200
+/.manifest.json           /manifest.json            200
 ```
 
 Cloudflare applies redirects before headers. The generated `_headers` includes both original and mirrored path patterns so HTML remains `max-age=0` regardless of which path matched.
@@ -203,6 +217,22 @@ Expected:
 - root and `/v2-arcade.html` content lengths match;
 - `.hub/.library.html` serves the mirrored library page through the rewrite;
 - `.manifest.json` serves the PWA manifest through the rewrite.
+
+Actual live verification succeeded on both `preview.hydrogengames.pages.dev` and `hydrogengames.pages.dev` using a controlled Chromium session:
+
+```text
+GET /                        200  text/html   2020247 bytes  max-age=0, must-revalidate
+GET /v2-arcade.html          308  -> /
+GET /.hub/.library.html      308  -> /hub/library
+GET /hub/library             200  text/html     87635 bytes  max-age=0, must-revalidate
+GET /hub/.shared-features.js 200  javascript    max-age=3600
+GET /hub/.arcade-features.js 200  javascript   425318 bytes  max-age=3600
+GET /hub/.boot-transition.js 200  javascript    73195 bytes  max-age=3600
+GET /hub/.motion.js          200  javascript    max-age=3600
+GET /.manifest.json          200  json                        max-age=0, must-revalidate
+```
+
+The root HTML response was exactly `2020247` bytes, matching the verified `v2-arcade.html` SHA-256. Hub scripts now return JavaScript rather than the SPA fallback; this was fixed before production promotion by adding the `/hub/.<name>` rewrites. Evidence was retained as REA `capture_browser_scenario` records `ev_2e6c41509fe50f72f4e65a1cfb586138984b578711890d698087bfeb30e0d90f` (production) and `ev_0d49bbc16378cfaca7b3eefac6077321e68f7372b46af03924580825449c9d2a` (final preview).
 
 For a browser-level check, open the live URL and run in DevTools:
 
