@@ -6,7 +6,7 @@ This release keeps the dependency-free single-file arcade from v2.0.0 and adds a
 
 - App ZIP: `v2-arcade-app.zip`
 - SHA-256: `v2-arcade-app.zip.sha256`
-- SHA-256 value: `2694408aea842f911b047780105a195db03404f633ed414404eb60975c311727`
+- SHA-256 value: `c4b7899050229f3254b713bee076fa9bf922c9c2c417316dc84b320f1165744f`
 - GitHub release: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.0
 - Direct download: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip
 
