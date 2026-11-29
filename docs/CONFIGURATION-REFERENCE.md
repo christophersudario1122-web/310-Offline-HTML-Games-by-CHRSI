@@ -137,7 +137,7 @@ OpenRouter Free remains available and unchanged. The RPM checks recorded rate-li
 | Item | URL |
 | --- | --- |
 | Release page | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.2 |
-| Versioned ZIP | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip?v=67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93 |
-| Versioned checksum | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip.sha256?v=67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93 |
+| Versioned ZIP | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip?v=7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287 |
+| Versioned checksum | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip.sha256?v=7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287 |
 
 The `?v=<hash>` suffix is intentional: GitHub cached an earlier upload under the same asset name, while the versioned URL and API asset download serve the corrected final bytes.

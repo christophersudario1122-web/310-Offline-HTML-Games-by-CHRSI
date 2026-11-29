@@ -29,7 +29,7 @@ The project was created with Cloudflare Pages Direct Upload (`--force`) because 
 | Generated source | `../v2-arcade.html` |
 | Source bytes | `2029991` |
 | Source SHA-256 | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
-| Release ZIP SHA-256 | `67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93` |
+| Release ZIP SHA-256 | `7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287` |
 | Deploy package | `../cloudflare-dist/` |
 | Deploy package files | `26` |
 | Deploy package bytes | `2951321` |

@@ -16,7 +16,7 @@ Rules:
 
 | Artifact | Bytes | SHA-256 |
 | --- | ---: | --- |
-| Release ZIP (`v2-arcade-app.zip`) | `1489181` | `67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93` |
+| Release ZIP (`v2-arcade-app.zip`) | `1489181` | `7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287` |
 | Internal `v2-arcade.html` in release ZIP | `2029991` | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
 | Local generated `v2-arcade.html` | `2029991` | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
 | Cloudflare `index.html` | `2029991` | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
@@ -25,8 +25,8 @@ Rules:
 Versioned links:
 
 ```text
-https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip?v=67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93
-https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip.sha256?v=67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93
+https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip?v=7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287
+https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip.sha256?v=7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287
 ```
 
 Superseded release ZIP hashes, retained only for traceability:
@@ -41,7 +41,7 @@ Superseded release ZIP hashes, retained only for traceability:
 | --- | ---: | --- |
 | `.manifest.json` | 825 | `a784cc9e5050c70267b8411730226d73fb22c6b646611c951c163d8afbc6a647` |
 | `PRESSHERETOSTART.html` | 391 | `7036b837ef313b245bc9f1dabc40cb1be1dffd4a15b44bc877d1af69db57419b` |
-| `README.md` | 13031 | `2c442863b3b2f99e9c8068ab07b5297ea1fd6acac0514bd1d9476c65026d06dd` |
+| `README.md` | 13049 | `1e718e85e423ebd2bb7d32a6968e1680dd463386472f5c3373ff7f6393aefb9b` |
 | `nebula-os.html` | 439063 | `156af31d5d1dbc641bf449fbec929d2e9ec317e6d7fd661c50f6bcbf997d97fa` |
 | `v2-arcade.html` | 2029991 | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
 
@@ -49,16 +49,16 @@ Superseded release ZIP hashes, retained only for traceability:
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `CLOUDFLARE-DEPLOYMENT.md` | 15945 | `30a5a8ff113f56d8fd8c3a5581dcc8d4bbd6de6613af07129d7d8646eef81396` |
+| `CLOUDFLARE-DEPLOYMENT.md` | 15945 | `daeb7092028ab367b2c087e3230a7c33400ed48de2c95a987d57efc17c19a352` |
 | `CLOUDFLARE-MCP-DISCOVERY.md` | 4282 | `9cf09e96eb687578c5516895a359a6cf9116e9894fd3e75a5865f64839a41c3e` |
-| `CONFIGURATION-REFERENCE.md` | 6727 | `7b44c9d5d6ae346b9b4a435e60ce35d630d566a46641424db1a000fa6bc2c619` |
+| `CONFIGURATION-REFERENCE.md` | 6727 | `88092515368ba49ea11ba230c6cc11941ca4a0088c30f7a98699b80f1fa25e9c` |
 | `FEATURES-2000.json` | 632421 | `3d63939080f89207c985c67629b0f515df6cc2add966beaf0f106ff1a89d02ae` |
 | `FEATURES-2000.md` | 326871 | `4edc47ee650582aa83bda8c983788a2478d7915ced3ddc9e9daf4dfa8bb31a99` |
-| `FILE-MANIFEST.md` | 14426 | `7698f450c5aa1d61989b97d2574f7c652b93b5f00556dec3b6f3d5a79505a6cd` |
-| `README.md` | 2644 | `ca5b876168ba1a30f16dc20b63d29311cf32cce42c755881ad558aa75ec14be7` |
-| `RELEASE-AND-VERIFICATION.md` | 11903 | `b2c008d5a37d46f59dcfd8ad3b6ccbe38831f7989ec5674382e1dd3c40d0b373` |
-| `TROUBLESHOOTING.md` | 7896 | `a452ce8ec0bb17c53df10b2edf8ba3f3462060900b0d972f241eaa84479ec367` |
-| `V2-ARCADE-TECHNICAL-REFERENCE.md` | 11992 | `ad3c8433a1dca170a94fb8020761a3ab3d8f10e3638fc6a4e615fc181321b778` |
+| `FILE-MANIFEST.md` | 14426 | `7e12d4eae42e18abba23871067d09e0ee78df9bac883115b3cbeeb9a194102ac` |
+| `README.md` | 2644 | `7975b7e15b2d8e7cd463e1ae694cd1041a2cf0db901cfbf78e3a625f73a7d703` |
+| `RELEASE-AND-VERIFICATION.md` | 11921 | `715dce1ce479cf8ec17a7b6b6abf4382288a7b326f5e2f9e9659b06907ae158c` |
+| `TROUBLESHOOTING.md` | 7896 | `030d5206b7c2e7aa5a47531c9b51e4bd24de065a72334ae14e3e9df57a87bf26` |
+| `V2-ARCADE-TECHNICAL-REFERENCE.md` | 11992 | `d8baf28eae85651ab8cbbf74a54436ad96c1f27be0df75bdba6da235635c0d14` |
 
 ## `build/`
 

@@ -130,7 +130,7 @@ GitHub cached an earlier upload under the same asset name. Use the versioned URL
 Expected final hash:
 
 ```text
-67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93
+7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287
 ```
 
 ### Release notes say the HTML is `2017015 bytes`

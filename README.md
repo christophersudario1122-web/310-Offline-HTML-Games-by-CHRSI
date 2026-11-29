@@ -7,18 +7,18 @@ A Nebula-style offline arcade desktop, rebuilt from scratch as one dependency-fr
 | Item | Value |
 | --- | --- |
 | Tag | `v2.1.2` |
-| Release ID | `__RELEASE_ID__` |
-| Target commit | `__TARGET_COMMIT__` |
+| Release ID | `462114844` |
+| Target commit | `8f36e83f5979f1ee153bf1943f723e8cb9460f14` |
 | State | Published, not draft, not prerelease |
 | Release page | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.2 |
-| App ZIP SHA-256 | `67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93` (`1489181` bytes) |
+| App ZIP SHA-256 | `7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287` (`1489181` bytes) |
 | Generated HTML bytes | `2029991` |
 | Generated HTML SHA-256 | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
 
 Versioned asset links avoid GitHub's cached first upload under the same asset name:
 
-- ZIP: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip?v=67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93
-- SHA-256 file: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip.sha256?v=67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93
+- ZIP: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip?v=7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287
+- SHA-256 file: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip.sha256?v=7fd8fa7473db97a333246a5e110e89252d7c281d504fa36d428f2ac47b117287
 
 The `v2.0.0`, `v2.1.0`, and `v2.1.1` releases and their downloads remain unchanged. v2.1.2 is additive: it changes the live homepage shell and the source parts that generate the app, but it does not rewrite historical tags or assets.
 
