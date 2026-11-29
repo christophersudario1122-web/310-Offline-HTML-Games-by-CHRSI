@@ -13,7 +13,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC_HTML = path.join(ROOT, "v2-arcade.html");
 const SRC_HUB = path.join(ROOT, ".hub");
-const EXPECTED_HTML_SHA256 = "094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614";
+const EXPECTED_HTML_SHA256 = "6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976";
+// Public, non-secret R2 dev URL for the optional ~6 GB USB game corpus.
+const PACK_R2_BASE = "https://pub-05fcee88710d4af1923cf47fb87287ed.r2.dev";
 
 const args = process.argv.slice(2);
 const positional = args.filter(a => !a.startsWith("--"));
@@ -79,8 +81,11 @@ for (const [sourceName, targetName] of hubMap) {
 }
 redirects.push("/.manifest.json\t/manifest.json\t200");
 redirects.push("");
-redirects.push("# Optional if the 7.8 GB corpus is mirrored to a public R2 bucket:");
-redirects.push("# /.games/pack/offline/*\thttps://games.example.com/pack/offline/:splat\t200");
+// Pages cannot proxy external domains with a 200 rewrite; a 302 external
+// redirect is supported and preserves the app's literal pack path as a fallback.
+// Hosted launches already use the absolute R2 URL directly.
+redirects.push("# USB Pack corpus is on public R2; external 302 redirect, not an unsupported 200 proxy.");
+redirects.push("/.games/pack/offline/*\t" + PACK_R2_BASE + "/pack/offline/:splat\t302");
 redirects.push("");
 fs.writeFileSync(path.join(OUT, "_redirects"), redirects.join("\n"), "utf8");
 
@@ -135,18 +140,19 @@ fs.writeFileSync(path.join(OUT, "robots.txt"), [
 
 const deployInfo = {
   generatedAt: new Date().toISOString(),
-  app: "V2 ARCADE v2.1.0",
+  app: "V2 ARCADE v2.1.1",
   sourceHtml: { bytes: htmlBytes, sha256: htmlHash },
   hubFileCount: hubMap.length,
-  redirectCount: hubMap.length + dotHubCount + 2,
+  redirectCount: hubMap.length + dotHubCount + 3,
+  packR2Base: PACK_R2_BASE,
   notes: [
     "Cloudflare Pages Direct Upload directory.",
-    "The .games corpus is intentionally excluded.",
+    "The .games corpus is intentionally excluded from Pages and served through public R2.",
     "Do not add credentials to this directory."
   ]
 };
 fs.writeFileSync(path.join(OUT, "deploy-info.json"), JSON.stringify(deployInfo, null, 2) + "\n", "utf8");
 
 console.log("cloudflare package:", OUT);
-console.log("hub files:", hubMap.length, "rewrites:", hubMap.length + dotHubCount + 2);
+console.log("hub files:", hubMap.length, "rewrites:", hubMap.length + dotHubCount + 3);
 console.log("source html:", htmlBytes, "bytes", htmlHash);

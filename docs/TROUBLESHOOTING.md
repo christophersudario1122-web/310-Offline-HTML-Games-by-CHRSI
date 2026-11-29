@@ -97,7 +97,7 @@ A normal browser should not see the 1010 page. Use a custom domain if library de
 
 ### USB Pack games do not load online
 
-The 7.8 GB `.games/` corpus is intentionally excluded from Pages and the release ZIP. Built-in games and the web catalog still work. To serve pack games online, mirror `.games/pack/offline/` to R2, attach a public domain, and add the documented `/.games/pack/offline/*` rewrite to the generated `_redirects`.
+The ~6 GB `.games/` corpus is intentionally excluded from Pages and the release ZIP. Built-in games and the web catalog still work. Hosted pack games are served from public R2; the generated `/.games/pack/offline/*` external 302 redirect is a fallback for literal paths.
 
 ## Runtime and browser
 
@@ -130,12 +130,12 @@ GitHub cached an earlier upload under the same asset name. Use the versioned URL
 Expected final hash:
 
 ```text
-5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d
+67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93
 ```
 
 ### Release notes say the HTML is `2017015 bytes`
 
-That line is stale. The verified final HTML is `2020247` bytes with SHA-256 `094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614`.
+That line is stale. The verified final HTML is `2029991` bytes with SHA-256 `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976`.
 
 ### Need to roll back a Cloudflare deployment
 

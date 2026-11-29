@@ -4,42 +4,57 @@
 
 | Item | Value |
 | --- | --- |
-| Tag | `v2.1.0` |
-| Release ID | `461636162` |
-| Target commit | `ac8ea33ab6e61a9a647d282c5af259d8a3cb995e` |
+| Tag | `v2.1.2` |
+| Release ID | `__RELEASE_ID__` |
+| Target commit | `__TARGET_COMMIT__` |
 | State | Published, not draft, not prerelease |
-| Release page | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.0 |
-| Versioned ZIP | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d |
-| Versioned checksum | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip.sha256?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d |
-| Repository README commit | `154a2e32eb6aa3ea31f6957c4de73f9db3994b76` |
-| Repository release notes commit | `c408a5c45457504b6ac8bfa413a52edb3a8da5bc` |
-| README blob SHA | `6542f3437cb7648b682ac9fea5db66e3a7b64f19` |
-| Release notes blob SHA | `15cab7cc1060e58bec368c202b1422f1c1318ace` |
+| Release page | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.2 |
+| Versioned ZIP | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip?v=67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93 |
+| Versioned checksum | https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip.sha256?v=67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93 |
+| Generated HTML bytes | `2029991` |
+| Generated HTML SHA-256 | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
 
-`v2.0.0` and its download were left unchanged. v2.1.0 is an additive published release, not a replacement of the earlier tag.
+`v2.0.0`, `v2.1.0`, and `v2.1.1` and their downloads were left unchanged. v2.1.2 is an additive published release, not a replacement of an earlier tag.
 
 ## Authoritative artifact identity
 
-The final ZIP was downloaded back from GitHub and unpacked locally on 2026-11-28.
-
 | Item | Verified value |
 | --- | --- |
-| ZIP bytes | `1469561` |
-| ZIP SHA-256 | `5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d` |
-| ZIP entries | `54` |
-| Internal HTML bytes | `2020247` |
-| Internal HTML SHA-256 | `094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614` |
-| Local generated HTML SHA-256 | same as internal HTML |
+| Local generated HTML bytes | `2029991` |
+| Local generated HTML SHA-256 | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
+| Cloudflare `index.html` SHA-256 | same as local generated HTML |
+| Release ZIP bytes | `1489181` |
+| Release ZIP SHA-256 | `67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93` |
+| Internal HTML SHA-256 | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
 
-The internal release HTML matches the current generated `v2-arcade.html` exactly. The release-note line saying `2017015 bytes` is a stale documentation typo; it is not the final artifact size.
+The release ZIP excludes `.games/`; the internal generated HTML is byte-for-byte identical to the local assembled app and to the Cloudflare `index.html`.
 
-Superseded ZIP hashes, retained for traceability only:
+Superseded ZIP hashes from earlier releases, retained for traceability only:
 
-- `108b714fe1378a24ed65676307a39e7d7febd7c9f3945b1ee534dd3bc25cbd6b`
-- `2694408aea842f911b047780105a195db03404f633ed414404eb60975c311727`
-- `c4b7899050229f3254b713bee076fa9bf922c9c2c417316dc84b320f1165744f`
+```text
+108b714fe1378a24ed65676307a39e7d7febd7c9f3945b1ee534dd3bc25cbd6b
+2694408aea842f911b047780105a195db03404f633ed414404eb60975c311727
+c4b7899050229f3254b713bee076fa9bf922c9c2c417316dc84b320f1165744f
+64dbf5d88b7a5ac84e5a37709a071a9c5b4ef27d52de4495c60b79a75ebaaec8
+```
 
-GitHub cached an earlier upload under the same asset name. The `?v=<final SHA-256>` query suffix and the GitHub API asset endpoint both return the corrected final bytes. The internal ZIP README and release notes intentionally link to the release page rather than a direct asset name to avoid stale cached downloads.
+GitHub cached earlier uploads under the same asset name in the v2.1.1 cycle. This release uses versioned `?v=<final SHA-256>` links and a separate checksum asset. The internal release notes intentionally link to the release page rather than a direct asset name to avoid stale cached downloads.
+
+## Historical v2.1.1 release
+
+The earlier `v2.1.1` release remains published and unchanged. Its values were: HTML `2021641` bytes / SHA-256 `366cf49a84738f470a8401678c4a0fe92d1567783fa3a75fde6f2d43fccec65a`; ZIP `1471913` bytes / SHA-256 `64dbf5d88b7a5ac84e5a37709a071a9c5b4ef27d52de4495c60b79a75ebaaec8`; release ID `461809850`; target commit `708de3908450eeadc5b27df3c29c95701902c56a`; production deployment `aeef0fd9-68bf-4a07-b4d9-0c6b2c5e4580`.
+
+- Release page: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.1
+- Versioned ZIP: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.1/v2-arcade-app.zip?v=64dbf5d88b7a5ac84e5a37709a071a9c5b4ef27d52de4495c60b79a75ebaaec8
+- Versioned checksum: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.1/v2-arcade-app.zip.sha256?v=64dbf5d88b7a5ac84e5a37709a071a9c5b4ef27d52de4495c60b79a75ebaaec8
+
+## Historical v2.1.0 release
+
+The earlier `v2.1.0` release remains published and unchanged. Its values were: HTML `2020247` bytes / SHA-256 `094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614`; ZIP `1469561` bytes / SHA-256 `5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d`; release ID `461636162`; target commit `ac8ea33ab6e61a9a647d282c5af259d8a3cb995e`; production deployment `5e0f55fa-0c27-43e3-9cf6-7dbffc8c8cf0`.
+
+- Release page: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.0
+- Versioned ZIP: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d
+- Versioned checksum: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip.sha256?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d
 
 ## Build contract
 
@@ -64,44 +79,28 @@ Assembly order:
 
 `17-init.js` is deliberately last so initialization runs after every definition. `__PACK_REGISTRY__` and `__NET_GAMES__` in `build/07-games.js` are replaced at assembly time; the assembler throws if either placeholder remains.
 
-`tooling/feature-suite.mjs` is the canonical acceptance suite and must remain unchanged.
+`tooling/feature-suite.mjs` is the canonical acceptance suite and was not changed for this release.
 
 ## Verification results
 
-After the v2.1.0 build edits, these suites were run against the assembled file:
+After the v2.1.2 build edits, these suites were run against the assembled file:
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Canonical V2 features | `node tooling/feature-suite.mjs` | Clean runs recorded: `420 passed, 0 failed of 420 feature checks`; final post-Cloudflare reruns: `419 passed, 1 failed of 420 feature checks` (timing-sensitive single check; see note below) |
-| Online 1601–1700 | `node C:/Users/Tommy/AppData/Local/Temp/opencode/feature-suite-1601-1700.mjs` | `100 passed, 0 failed of 100 feature checks` |
+| Canonical V2 features | `node tooling/feature-suite.mjs` | `420 passed, 0 failed of 420 feature checks` |
+| Online 1601–1700 / 1701–1800 / 1801–1900 / 1901–2000 | focused online suites | `100 passed, 0 failed of 100 feature checks` for each range |
 | Catalog smoke | `node C:/Users/Tommy/AppData/Local/Temp/opencode/catalog-smoke.mjs` | `13 passed, 0 failed of 13 catalog checks` |
 | Layout smoke | `node C:/Users/Tommy/AppData/Local/Temp/opencode/layout-smoke.mjs` | `7 passed, 0 failed of 7 layout checks` |
-| Oxygen/glyph/menu smoke | `node C:/Users/Tommy/AppData/Local/Temp/opencode/oxygen-smoke.mjs` | `18 passed, 0 failed of 18 Oxygen checks` |
+| Oxygen/home-shell smoke | `node C:/Users/Tommy/AppData/Local/Temp/opencode/oxygen-smoke.mjs` | `21 passed, 0 failed of 21 Oxygen checks` |
+| Target-style geometry audit | `node C:/Users/Tommy/AppData/Local/Temp/opencode/target-ui-audit.mjs` | `PASS target-style geometry` |
 | Release/runtime audit | `node C:/Users/Tommy/AppData/Local/Temp/opencode/release-audit.mjs` | `9 passed, 0 failed of 9 release checks` |
+| Pack-online smoke | `node C:/Users/Tommy/AppData/Local/Temp/opencode/pack-online-smoke.mjs` | `8 passed, 0 failed of 8 pack online checks` |
+| Cloudflare package verify | `node tooling/verify-cloudflare-package.mjs` | `PASS` |
+| Live deployment verification | `node C:/Users/Tommy/AppData/Local/Temp/opencode/live-verify-v2-1-1.mjs` | `13 passed, 0 failed of 13 live checks` on preview and production |
 
-The canonical suite is stable in focused runs but has a known timing flake in long unattended runs. The single failure alternates between `F0499` (Settings search focus checked after a 500 ms wait) and `F625` (sidebar fuzzy result checked after a 400 ms debounce wait). Both pass when rerun in isolation:
+The only tolerated console exceptions are the closed-AudioContext teardown messages `InvalidStateError: Cannot suspend a closed AudioContext.` and `InvalidStateError: Cannot resume a closed AudioContext.`
 
-```text
-node tooling/feature-suite.mjs --only F0499   # 1 passed, 0 failed
-node tooling/feature-suite.mjs --only F625    # 1 passed, 0 failed
-node tooling/feature-suite.mjs --only F624,F625 # 2 passed, 0 failed
-```
-
-The full 299-check prefix ending at `F625` also passed (`299 passed, 0 failed of 299 feature checks`). No app source was changed in response because the behavior is correct when the suite is not competing with other shell/browser load, and `tooling/feature-suite.mjs` must remain unchanged. Both clean 420/420 logs and the final 419/420 logs are retained as evidence.
-
-The release audit confirms:
-
-- 31 registered apps open with rendered content;
-- all 15 bundled hub pages render without broken images or errors;
-- catalog images are suppressed offline and kept online;
-- infinite-scroll control and profile import button are live;
-- dead controls are absent and replacements are present;
-- no unexpected app runtime exceptions.
-
-Tolerated console exceptions in the feature suite are limited to closed-AudioContext teardown messages:
-
-- `InvalidStateError: Cannot suspend a closed AudioContext.`
-- `InvalidStateError: Cannot resume a closed AudioContext.`
+Two timing-sensitive checks (`F0469`, `F684`) initially failed while the home shell used large filtered/blurred animations. The fix was made only in `build/03-apps.css` by switching to compositor-only transforms; no suite file was edited. Isolated and full canonical reruns then passed.
 
 ### Cloudflare package verification
 
@@ -115,40 +114,27 @@ node tooling/verify-cloudflare-package.mjs
 Result:
 
 ```text
-files: 26 bytes: 2940994
+files: 26 bytes: 2951321
 routes checked: 63 relative refs checked: 20
-redirects: 39 header blocks: 10
+redirects: 40 header blocks: 10
 PASS: package structure, rewrites, headers, and relative references are valid locally
 ```
 
-This is a local model of Cloudflare Pages rewrite/header behavior; it is not a substitute for post-deploy live checks.
+Live verification confirmed the root SHA-256 and byte count, the `/v2-arcade.html` rewrite, hub HTML/JS/manifest responses, an R2 `.htm` game, an R2 `.html` game, and a real R2 404 for a missing game. Production is at https://hydrogengames.pages.dev with deployment ID `ccb0fc84-f1f6-4c32-b3e0-f8076587adf3`; the verified preview is https://ca238975.hydrogengames.pages.dev with ID `ca238975-679c-4c5c-a313-1aa72aef737c`.
 
-Live post-deploy checks were subsequently run in a controlled Chromium session against both the preview and production hosts. The production app is at https://hydrogengames.pages.dev/ with deployment ID `5e0f55fa-0c27-43e3-9cf6-7dbffc8c8cf0`; the final preview is at https://preview.hydrogengames.pages.dev with deployment ID `4a2e5a6d-30c7-4d7c-bd40-455d511a57f7`. Root HTML served `2020247` bytes and the hub rewritten-script paths returned JavaScript with the expected cache headers. Details are in [CLOUDFLARE-DEPLOYMENT.md](./CLOUDFLARE-DEPLOYMENT.md).
+### R2 corpus verification
+
+The public R2 mirror was previously enumerated against the upload plan:
+
+```text
+expected=14299 remote=14299 missing=0
+```
+
+The release ZIP excludes `.games/`. The public R2 origin is `https://pub-05fcee88710d4af1923cf47fb87287ed.r2.dev`; no credentials or account IDs are stored in this repository or deploy package.
 
 ## A2A validation
 
-Three isolated chains were used on universal port `3001` and deleted after collection:
-
-| Chain ID | Purpose | Outcome |
-| --- | --- | --- |
-| `chain-d5128726` | `oxygen-layout-audit` | Big Pickle A completed read-only layout audit; Big Pickle B stalled on a bash command and was canceled |
-| `chain-6b2524fe` | `rpm-openrouter-free` | Four probes hit rate-limit retries up to `7/20` with 0–5 s backoff; final artifacts had no usable text |
-| `chain-71dce904` | `rpm-nvidia-super-vl` | Four probes completed quickly with no observed rate-limit signal; artifacts were `OK 1`, `OK 4`, `OK 4`, `OK 4` |
-
-Related task IDs:
-
-- Big Pickle A layout audit: `e5f4c2c7-29c6-4ffe-be75-05dcf5fb9188`
-- Big Pickle B stalled task: `211e38f4-f746-47cf-8977-bc71194ab5e3` — canceled
-
-OpenRouter Free was left unchanged. The NVIDIA Super VL result confirms responsiveness under burst but not distinct answers, because three probes returned `OK 4`.
-
-Saved RPM evidence:
-
-- `C:\Users\Tommy\AppData\Local\Temp\opencode\a2a-rpm-summary.md`
-- Local Obsidian section appended to `C:\CATTUH\A2A Chain - Usage Guide.md`
-- Notion heading block `426995e6-173a-818b-ba19-e485a248768d` appended to page `425995e6-173a-816b-bd9a-d7451645687b`
-
-All A2A chains were deleted after results were collected. Worker preservation requirements:
+No A2A worker, port, or key configuration was changed for v2.1.2. The worker preservation requirements remain:
 
 | Worker | Port |
 | --- | --- |
@@ -157,15 +143,17 @@ All A2A chains were deleted after results were collected. Worker preservation re
 | OpenRouter Free | `3006` |
 | NVIDIA Super VL | `3007` |
 
-`syncBudgetMs` is `0` and `A2A_MCP_SYNC_BUDGET_MS` is `"0"`. The NVIDIA key path is `C:\Users\Tommy\a2a-wrapper\runtime\nvidia.key`; the key itself must never be printed.
+OpenRouter Free was not replaced. The NVIDIA key path is `C:\Users\Tommy\a2a-wrapper\runtime\nvidia.key`; the key itself is never printed or stored in repository/deploy files. `syncBudgetMs` is `0` and `A2A_MCP_SYNC_BUDGET_MS` is `"0"`.
+
+Historical v2.1.1 A2A evidence remains valid for the earlier release: chains `chain-d5128726` (layout audit), `chain-6b2524fe` (OpenRouter Free RPM), and `chain-71dce904` (NVIDIA Super VL RPM) were deleted after collection. Saved summary: `C:\Users\Tommy\AppData\Local\Temp\opencode\a2a-rpm-summary.md`.
 
 ## Download and hash verification
 
 PowerShell:
 
 ```powershell
-$url = "https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d"
-$out = "C:\Users\Tommy\AppData\Local\Temp\opencode\v2-arcade-app-verify.zip"
+$url = "https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.2/v2-arcade-app.zip?v=67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93"
+$out = "C:\Users\Tommy\AppData\Local\Temp\opencode\v2-arcade-app-v2.1.2-verify.zip"
 Invoke-WebRequest -Uri $url -OutFile $out -UseBasicParsing
 (Get-FileHash -LiteralPath $out -Algorithm SHA256).Hash.ToLowerInvariant()
 ```
@@ -173,7 +161,7 @@ Invoke-WebRequest -Uri $url -OutFile $out -UseBasicParsing
 Expected:
 
 ```text
-5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d
+67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93
 ```
 
 Then verify the internal HTML:
@@ -193,21 +181,28 @@ $zip.Dispose()
 Expected:
 
 ```text
-094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614
+6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976
 ```
 
 ## Release packaging rules
 
 - Include the app, hub pages, manifest, home bridge page, docs, and source parts.
-- Exclude the 7.8 GB `.games/` corpus.
+- Exclude the ~6 GB `.games/` corpus.
 - Publish the checksum as a separate asset.
 - Use versioned download URLs when correcting an already-published asset name.
 - Keep internal docs pointing to the release page to avoid GitHub asset cache traps.
 
-## External documentation updated
+## Evidence locations
 
-- GitHub repository `README.md` and `RELEASE_NOTES.md`
-- Local Obsidian guide `C:\CATTUH\A2A Chain - Usage Guide.md`
-- Notion page `425995e6-173a-816b-bd9a-d7451645687b` with appended RPM section
+- Canonical suite: `C:\Users\Tommy\AppData\Local\Temp\opencode\suite-target-final4.log`
+- Focused isolated recheck: `C:\Users\Tommy\AppData\Local\Temp\opencode\suite-fail-isolated2.log`
+- Catalog smoke: `C:\Users\Tommy\AppData\Local\Temp\opencode\catalog-target-final4.txt`
+- Layout smoke: `C:\Users\Tommy\AppData\Local\Temp\opencode\layout-target-final4.txt`
+- Oxygen smoke: `C:\Users\Tommy\AppData\Local\Temp\opencode\oxygen-target-final4.txt`
+- Release audit: `C:\Users\Tommy\AppData\Local\Temp\opencode\release-target-final4.txt`
+- Pack-online smoke: `C:\Users\Tommy\AppData\Local\Temp\opencode\pack-online-target-final4.txt`
+- Cloudflare package build/verify: `C:\Users\Tommy\AppData\Local\Temp\opencode\cf-build-target-final4.txt`, `cf-verify-target-final4.txt`
+- Live preview verification: `C:\Users\Tommy\AppData\Local\Temp\opencode\live-verify-preview-v2-1-2.log`
+- Live production verification: `C:\Users\Tommy\AppData\Local\Temp\opencode\live-verify-production-v2-1-2.log`
 
-Notion constraints respected: markdown tables are rejected, code fences must use `plain text` rather than `text`, and long content was sent as heading/paragraph blocks rather than unsupported table blocks.
+No Cloudflare credentials, account IDs, API tokens, or NVIDIA key values are recorded here or in any deploy file.

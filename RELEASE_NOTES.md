@@ -1,110 +1,41 @@
-# V2 ARCADE — Oxygen Home Redesign
+# V2 ARCADE v2.1.2 — Target-Style Hydrogen Home
 
-This release keeps the dependency-free single-file arcade from v2.0.0 and adds a deeper Oxygen-style home shell, browser UI corrections, and validation fixes. The existing `v2.0.0` release and its download remain unchanged.
+This additive release rebuilds the Oxygen home shell from the real post-redirect target UI while keeping the dependency-free single-file arcade unchanged underneath. The `v2.0.0`, `v2.1.0`, and `v2.1.1` releases and their downloads remain untouched.
 
 ## Download
 
 - App ZIP: `v2-arcade-app.zip`
-- SHA-256: `v2-arcade-app.zip.sha256`
-- SHA-256 value: `5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d`
-- GitHub release: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.0
-- Direct download: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d
-- Checksum download: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.1.0/v2-arcade-app.zip.sha256?v=5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d
+- SHA-256 checksum: `v2-arcade-app.zip.sha256`
+- Release page: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.1.2
 
-Extract the ZIP into one folder and open `v2-arcade.html`. The 7.8 GB USB game corpus is intentionally not included in the app ZIP; place it at `./.games/pack/offline/` beside the app if you want the bundled offline games.
+Extract the ZIP into one folder and open `v2-arcade.html`. The USB game corpus is intentionally not included. For local offline play, place it at `./.games/pack/offline/` beside the app; on the hosted build it is served from public R2.
 
 ## What changed
 
-- Home shell now uses an Oxygen-inspired top bar, tab strip, centered symbol, moving web background, animated grid, and cursor trail.
-- The global sidebar is visually removed from the home shell while its DOM remains available for compatibility checks.
-- The browser-style `+` and the shared home `+` open the same new-tab menu with Game library, Calculator, AI, Browser, Movies, Music, USB pack, and Settings.
-- Fixed the first three bottom-bar glyphs: Games now shows 🎮, USB Game Pack shows 🧩, and Movies shows 🎬. Related catalog emoji mojibake was repaired.
-- Wallpaper pause/resume now uses a heartbeat that mirrors the active animation-loop state, so status remains correct when animation frames are throttled.
-- Window-enter animation is opacity-only, preventing transient scaled measurements from breaking resize and titlebar target checks.
-
-## Provider and A2A validation
-
-Three isolated chains were used on the universal port `3001` and then removed after collection:
-
-- `oxygen-layout-audit`: Big Pickle A completed the read-only layout audit and confirmed the dock glyph corruption and minimal edit map. Big Pickle B became stuck waiting on a bash command, so that task was canceled.
-- `rpm-openrouter-free`: four concurrent probes all hit rate-limit retries up to `7/20` with 0–5s backoff and finished without usable final text.
-- `rpm-nvidia-super-vl`: four concurrent probes completed quickly with no observed rate-limit signal. Three answers were `OK 4`, so this confirms responsiveness under burst but not distinct per-probe answers.
-
-OpenRouter Free was left in place unchanged.
+- Replaced the earlier light “study desk” approximation with the target's real geometry: black full-bleed background, two-row full-width browser chrome, animated red/black wallpaper stand-in, 560x50 centered search, 36px scrollable quick row with all 22 launchers, translucent side rails, and a floating 533x66 dock with eight items and a sliding highlight.
+- Kept the Hydrogen wordmark and side-rail branding, the tab strip and new-tab menu, the hidden focusable desktop, and every compatibility hook including `window.__v2OxygenShell()`.
+- Changed the wallpaper animations from expensive filtered/blurred layers to compositor-only transforms so timed canvas and speech-assistant checks pass reliably again.
+- Republished the generated app and Cloudflare package with the new hash; `v2.1.0` and `v2.1.1` downloads were not replaced.
 
 ## Verification results
 
-- Canonical V2 feature suite: clean 420/420 runs recorded; final unattended reruns 419/420 with one timing-sensitive check (`F0499` or `F625`), both passing on focused recheck
-- Online 1601-1700 suite: `100 passed, 0 failed of 100 feature checks`
-- Catalog smoke suite: `13 passed, 0 failed of 13 catalog checks`
-- Layout smoke suite: `7 passed, 0 failed of 7 layout checks`
-- Oxygen/glyph/menu smoke suite: `18 passed, 0 failed of 18 checks`
-- Release/runtime audit: `9 passed, 0 failed of 9 release checks`
-- Reassembled `v2-arcade.html`: `2020247 bytes`
-- Internal HTML SHA-256: `094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614`
-- Release ZIP bytes: `1469561`; entries: `54`
-- Release ZIP SHA-256: `5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d`
-- Release package: app ZIP plus separate SHA-256 checksum; no `.games` corpus included.
-- Cloudflare package verification: `files: 26 bytes: 2940200`, `routes checked: 45 relative refs checked: 20`, `redirects: 21 header blocks: 10`, PASS.
+Exact final suite results are recorded in `docs/RELEASE-AND-VERIFICATION.md`. The finalized checks included:
+
+- Canonical V2 feature suite against the final assembled HTML: `420 passed, 0 failed of 420 feature checks`
+- Online 1601–1700, 1701–1800, 1801–1900, and 1901–2000 suites: `100/100` each
+- Catalog `13/13`, layout `7/7`, Oxygen `21/21`, release/runtime `9/9`, pack-online `8/8`, target geometry audit PASS
+- Cloudflare package build/verify, preview verification `13/13`, then production verification `13/13`
+
+Verified artifacts:
+
+- Reassembled `v2-arcade.html`: `2029991 bytes`
+- Internal HTML SHA-256: `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976`
+- Cloudflare package: 26 files / `2,951,321` bytes, 40 rewrites, 10 header blocks, PASS
 
 Tolerated suite console exceptions remain the closed-AudioContext suspend/resume messages from audio teardown tests.
 
 ## Cloudflare hosting
 
-A Cloudflare Pages Direct Upload package is included in the repository as `cloudflare-dist/` and is generated by `tooling/build-cloudflare-package.mjs`. It is not a ZIP and should be deployed as a folder.
+A generated Cloudflare Pages Direct Upload package is available in `cloudflare-dist/`. One canonical `index.html` is served at `/`; `/v2-arcade.html` is rewritten to it. The 19 hub files are mirrored to `hub/*` with exact rewrites for both `/.hub/…` and `/hub/.…` paths. HTML uses `public, max-age=0, must-revalidate`; hub JS/metadata use `public, max-age=3600`; same-name HTML is never `immutable`. No restrictive CSP is applied because the app uses inline scripts, blob iframes, canvases, WebAudio, and same-origin hub pages.
 
-- Build and verify locally: `node tooling/build-cloudflare-package.mjs`, then `node tooling/verify-cloudflare-package.mjs`
-- Deploy: `npx wrangler pages deploy "D:\PROJECT DONT DELETE\V2 ARCADE\cloudflare-dist" --project-name <PROJECT_NAME>`
-- One `/` asset is used: `index.html` is the canonical ~2 MB HTML; `/v2-arcade.html` is rewritten to `/index.html` instead of duplicating the file.
-- The 19 hub files (18 dot-prefixed) are mirrored to ordinary `hub/*` names, with 39 exact rewrites covering both `/.hub/…` and the rewritten `/hub/.…` script paths. `/.manifest.json` is rewritten to `/manifest.json`.
-- HTML is `public, max-age=0, must-revalidate`; non-fingerprinted hub JS and metadata use `public, max-age=3600`; same-name HTML is never `immutable`.
-- No restrictive Content-Security-Policy is applied because the app uses inline scripts, blob-iframe games, canvases, WebAudio, and same-origin hub pages.
-- The 7.8 GB `.games/` corpus is excluded. If online pack games are required, mirror `.games/pack/offline/` to R2 and add the commented `/.games/pack/offline/*` rewrite in the generated `_redirects`.
-- Rollback: Cloudflare dashboard → Workers & Pages → project → Deployments → three-dot menu → **Rollback to this deployment**. Only successful production deployments are valid targets; preview and deleted deployments are not.
-
-Live deployment completed: preview verified first at https://preview.hydrogengames.pages.dev, then the same `cloudflare-dist/` bytes promoted to production at https://hydrogengames.pages.dev/ (project `hydrogengames`, production deployment `5e0f55fa-0c27-43e3-9cf6-7dbffc8c8cf0`). No custom domain is attached; the free `pages.dev` URL is active. No Cloudflare MCP was exposed in the current tool catalog; official endpoints and connection guidance are documented in `docs/CLOUDFLARE-MCP-DISCOVERY.md`.
-
----
-
-# V2 ARCADE — Major Overhaul
-
-This is a major overhaul of the arcade: a clean Nebula-style desktop rebuilt as one dependency-free HTML file, with the Oxygen-styled Online window, a 1,383-row offline game catalog index, the bundled hub pages, and a full button/page audit.
-
-## Download
-
-- App ZIP: `v2-arcade-app.zip`
-- SHA-256: `v2-arcade-app.zip.sha256`
-- GitHub release: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/tag/v2.0.0
-- Direct download: https://github.com/christophersudario1122-web/310-Offline-HTML-Games-by-CHRSI/releases/download/v2.0.0/v2-arcade-app.zip
-
-Extract the ZIP into one folder and open `v2-arcade.html`. The 7.8 GB USB game corpus is intentionally not included in the app ZIP; place it at `./.games/pack/offline/` beside the app if you want the bundled offline games.
-
-## Highlights
-
-- Oxygen-style Online shell: 72 px icon rail, browser bar, section tabs, and dense cards.
-- Full captured catalog metadata: 1,383 rows, favorites, recents, search, sort, JSON import/export, and source-host launch policy.
-- Offline-first artwork: remote thumbnails are suppressed when `navigator.onLine` is false; letter tile fallback remains.
-- Added `.manifest.json` and `PRESSHERETOSTART.html` so the bundled hub pages have their expected manifest and “return home” target.
-- Games hub now exposes a working infinite-scroll toggle backed by `gamesInfiniteScroll`.
-- Diagnostics Profiles now has a working Import profile button wired to `window.__profileImport`.
-- Dead `hub-pin-favs` handler and unreachable `packFallbackHTML` fallback markup removed.
-
-## Bug-check method
-
-Two isolated A2A chains were used:
-
-- `v2-release-button-audit`: Big Pickle A + Big Pickle B, button/handler/dead-control audit.
-- `v2-release-render-audit`: NVIDIA Super VL + OpenRouter Free, rendering/UI/release-target audit.
-
-Both chains reported their findings to separate report files, then rechecked the fixes read-only. Their findings were combined with headless runtime verification that opened all 31 registered apps and all 15 bundled hub pages.
-
-## Verification results
-
-- Canonical V2 feature suite: clean 420/420 runs recorded; final unattended reruns 419/420 with one timing-sensitive check (`F0499` or `F625`), both passing on focused recheck
-- Online 1601-1700 suite: `100 passed, 0 failed of 100 feature checks`
-- Catalog smoke suite: `13 passed, 0 failed of 13 catalog checks`
-- Online layout smoke suite: `7 passed, 0 failed of 7 layout checks`
-- Release/runtime audit: `9 passed, 0 failed of 9 release checks`
-- Release package: app ZIP plus separate SHA-256 checksum; no `.games` corpus included.
-
-Tolerated suite console exceptions remain the closed-AudioContext suspend/resume messages from audio teardown tests.
+Production is live at https://hydrogengames.pages.dev/ (deployment `ccb0fc84-f1f6-4c32-b3e0-f8076587adf3`). The verified preview was https://ca238975.hydrogengames.pages.dev (deployment `ca238975-679c-4c5c-a313-1aa72aef737c`). No custom domain is attached. The USB Pack corpus is mirrored to public R2 at `https://pub-05fcee88710d4af1923cf47fb87287ed.r2.dev/pack/offline/`; no credentials are stored in the repository or deploy package.

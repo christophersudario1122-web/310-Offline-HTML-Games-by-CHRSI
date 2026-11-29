@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2).filter(a => !a.startsWith("--"));
 const OUT = args.length ? path.resolve(args[0]) : path.join(ROOT, "cloudflare-dist");
-const EXPECTED_HTML_SHA256 = "094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614";
+const EXPECTED_HTML_SHA256 = "6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976";
 
 const failures = [];
 const notes = [];

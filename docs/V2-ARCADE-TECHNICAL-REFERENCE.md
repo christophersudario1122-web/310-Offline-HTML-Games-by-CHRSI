@@ -22,7 +22,7 @@ The design goal is that copying the app folder anywhere works, while still allow
 | `tooling/feature-suite.mjs` | Canonical 420-check acceptance suite | **No** |
 | `tooling/dbg-f0517.mjs` | Focused Playwright debug helper | Yes |
 | `.hub/` | 19 bundled legacy hub/bridge files (15 HTML + 4 JS) | Yes, if the bridge pages change |
-| `.games/` | Local 7.8 GB USB game corpus, 14,316 files | Local/optional; not in release ZIP or Cloudflare static bundle |
+| `.games/` | Local ~6 GB USB game corpus, 14,299 files | Local/optional; not in release ZIP or Cloudflare static bundle |
 | `docs/FEATURES-2000.md` / `.json` | Canonical 2,000-feature backlog with acceptance checks | Yes, with matching suite updates |
 | `nebula-os.html` | Reverse-engineering design reference | No; not shipped as V2 |
 | `PRESSHERETOSTART.html` | Legacy hub “return home” target | Yes |
@@ -81,10 +81,10 @@ Verified on 2026-11-28 by downloading the final GitHub release asset back from G
 
 | Item | Value |
 | --- | --- |
-| `v2-arcade.html` bytes | `2020247` |
-| `v2-arcade.html` SHA-256 | `094f4015527ec7b83d28fcef4c9502fe9c1c704dcd7ace747048d6af0e33b614` |
-| `v2-arcade-app.zip` bytes | `1469561` |
-| `v2-arcade-app.zip` SHA-256 | `5b054b5b00d6f3deb032407b7926a4e89bc2a05d56549b18b0f749d4c7e84f6d` |
+| `v2-arcade.html` bytes | `2029991` |
+| `v2-arcade.html` SHA-256 | `6155ef54c5d22f9e6e0a24b9da9469f05066b3910d015a771433ed83c0985976` |
+| `v2-arcade-app.zip` bytes | `1471913` |
+| `v2-arcade-app.zip` SHA-256 | `67eeee164e2566a83efa19c2869ee2e33b44594d7d426fff337f26385d64fd93` |
 | ZIP entries | `54` |
 | Internal HTML hash | Matches the current generated file above |
 
@@ -155,7 +155,7 @@ These paths are literal in the application and must remain resolvable on any hos
 | `./v2-arcade.html` | Primary app entry point and manifest `start_url` | Ship as both `index.html` and `v2-arcade.html` on Cloudflare |
 | `./.hub/` | 15 bridge/boot pages and 4 JS helpers | Ship to `hub/` and rewrite `/.hub/*` to `/hub/*` |
 | `./.hub/.boot-launch.html` | Boot wrapper used by pack games | Must resolve before a pack game starts |
-| `./.games/` / `./.games/pack/offline/` | Optional 7.8 GB USB corpus | Not in release ZIP or static deploy; optional R2 |
+| `./.games/` / `./.games/pack/offline/` | Optional ~6 GB USB corpus | Not in release ZIP or static deploy; optional R2 |
 | `../.manifest.json` | PWA manifest referenced by hub pages | Ship as `manifest.json` and rewrite `/.manifest.json` |
 | `../PRESSHERETOSTART.html` | Legacy “return home” target | Ship at site root |
 
@@ -215,7 +215,7 @@ Useful browser-console checks:
 - The heavy work is local canvas animation and large in-memory registries.
 - Reduce-motion settings disable or throttle animated wallpapers and boot effects.
 - Cloudflare adds value through global CDN delivery, TLS, HTTP/2/3, compression, and optional custom domain routing — not through server-side rendering.
-- The 7.8 GB corpus should never be part of the static deploy. Use R2 with a custom domain and caching if the pack must be available online.
+- The ~6 GB corpus should never be part of the static deploy. Use a public R2 bucket (or a custom domain on R2) with caching if the pack must be available online; hosted launches use absolute R2 URLs.
 
 ## 11. Known limitations
 
